@@ -69,3 +69,25 @@ Approach 2 - I found this By Changing My representation of converting the number
         return false;
     }
 }
+
+Approach 3 - Which is using 2 loops i Understood this from MIK Approach Not Mine Though But 
+    Implemented it on my own by my methods
+
+    Passes 103 / 111 Testcases
+
+    class Solution {
+    public boolean find132pattern(int[] nums) {
+        int small = nums[0];
+        for(int j = 1; j < nums.length; j++){
+            if(small > nums[j]){
+                small = nums[j];
+            }
+            for(int k = j + 1; k < nums.length; k++){
+                if(nums[j] > nums[k] && nums[k] > small){
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+}
