@@ -91,3 +91,24 @@ Approach 3 - Which is using 2 loops i Understood this from MIK Approach Not Mine
         return false;
     }
 }
+
+
+Approach 4 - Using MonoTonic Stack and Traversing from Back in order to preverse the relatiosnip 
+    of indices i < j < k 
+
+    class Solution {
+    public boolean find132pattern(int[] nums) {
+        Stack<Integer> s1 = new Stack<>();
+        int third = Integer.MIN_VALUE;
+        for(int i = nums.length - 1; i >= 0; i--){
+            if(nums[i] < third){
+                return true;
+            }
+            while(!s1.isEmpty() && nums[i] > s1.peek()){
+                third = s1.pop();
+            }
+            s1.push(nums[i]);
+        }
+        return false;
+    }
+}
