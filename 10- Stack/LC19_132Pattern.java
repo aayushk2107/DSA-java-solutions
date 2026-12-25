@@ -18,3 +18,54 @@ class Solution {
         return false;
     }
 }
+
+Approach 2 - I found this By Changing My representation of converting the number into blocks and thought 
+    that if a number is assigned as i then another smaller number afterwards can also be valid cause if a bigger
+    i is satisfying the i < j < k and nums[i] < nums[k] < nums[j] then a smaller i will also satisfy it so removing
+    or replacing the current i with the next smallest i is not harmful 
+
+
+    It's a good monotonic behaviour i discovered but it didn't passed all testcases and is inefficient and
+    not meeting all the required conditions provided by the questions 
+
+
+    The problem which forced me to develop this solution is 
+
+    1. Even if we do brute force we are letting only 1 element in the stack and check for other pairs which is 
+    wrong 
+
+    2. The SOLUTION
+     we need to consider every single possible pair and analyse them 
+
+     This thinking arrived me to this Monotonic property 
+
+    class Solution {
+    public boolean find132pattern(int[] nums) {
+        Stack<Integer> s1 = new Stack<>();
+        Stack<Integer> s2 = new Stack<>();
+        s1.push(nums[0]);
+        int i = 1;
+        while(i < nums.length){
+            if(!s1.isEmpty() && s1.peek() > nums[i]){
+                while(i < nums.length && s1.peek() > nums[i]){
+                    s1.pop();
+                    s1.push(nums[i]);
+                    i++;
+                }
+            }
+            if(i < nums.length && !s1.isEmpty() && s1.peek() < nums[i]){
+                s2.push(nums[i]);
+                while(!s2.isEmpty() &&  i < nums.length && s2.peek() <= nums[i]){
+                    s2.pop();
+                    s2.push(nums[i]);
+                    i++;
+                }
+                if(i < nums.length && nums[i] > s1.peek() && nums[i] < s2.peek()){
+                    return true;
+                }
+            }
+            i++;
+        }
+        return false;
+    }
+}
