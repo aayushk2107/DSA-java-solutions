@@ -96,6 +96,12 @@ Approach 3 - Which is using 2 loops i Understood this from MIK Approach Not Mine
 Approach 4 - Using MonoTonic Stack and Traversing from Back in order to preverse the relatiosnip 
     of indices i < j < k 
 
+    This teached me Literally 2 to 3 things 
+
+    1. Dominance based Pruning 
+    2. Information Division Between two parts (j and k)
+    3. A use of monotonic stack I haven't ever faced
+    
     class Solution {
     public boolean find132pattern(int[] nums) {
         Stack<Integer> s1 = new Stack<>();
